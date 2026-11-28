@@ -6,9 +6,11 @@ import com.springtrade.marketdataservice.repository.StockRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.annotation.Order;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -23,12 +25,14 @@ import java.util.concurrent.ConcurrentHashMap;
 @Service
 @Slf4j
 @RequiredArgsConstructor
+@EnableScheduling
+@Order(2)
 public class MarketDataService {
 
     private final StockRepository stockRepository;
 
     private final Map<String, StockPrice> stockPriceCache = new ConcurrentHashMap<>();
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final RedisTemplate<String, StockPrice> redisTemplate;
     private final SimpMessagingTemplate messagingTemplate;
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
@@ -42,7 +46,7 @@ public class MarketDataService {
     public void initializeStockPriceCache() {
         log.info("Initializing stock price cache...");
 
-        List<Stock> stocks = stockRepository.findByActiveTrue();
+        List<Stock> stocks = stockRepository.findByIsActiveTrue();
 
         if (stocks.isEmpty()) {
             log.warn("No active stocks found in the repository.");
@@ -111,7 +115,7 @@ public class MarketDataService {
 
         });
 
-        log.debug("Updated stock prices for {} symbols.", stockPriceCache.size());
+        log.info("Updated stock prices for {} symbols.", stockPriceCache.size());
     }
 
     /**
@@ -146,6 +150,6 @@ public class MarketDataService {
      * @return List of Stock entities
      */
     public List<Stock> getAllStocks() {
-        return stockRepository.findByActiveTrue();
+        return stockRepository.findByIsActiveTrue();
     }
 }

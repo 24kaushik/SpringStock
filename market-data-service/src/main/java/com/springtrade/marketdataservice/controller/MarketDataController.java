@@ -33,10 +33,10 @@ public class MarketDataController {
     }
 
     @GetMapping("/stocks/{symbol}")
-    public ResponseEntity<java.lang.String> getStockPriceBySymbol(@PathVariable String symbol) {
+    public ResponseEntity<StockPrice> getStockPriceBySymbol(@PathVariable String symbol) {
         StockPrice stockPrice = marketDataService.getStockPriceBySymbol(symbol.toUpperCase());
         if (stockPrice != null) {
-            return ResponseEntity.ok(stockPrice.toString());
+            return ResponseEntity.ok(stockPrice);
         } else {
             return ResponseEntity.notFound().build();
         }

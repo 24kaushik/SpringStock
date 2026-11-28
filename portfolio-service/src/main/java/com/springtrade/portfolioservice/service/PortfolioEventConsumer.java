@@ -31,7 +31,7 @@ public class PortfolioEventConsumer {
     ) {
         try {
             String userId = (String) orderExecutedEvent.get("userId");
-            String symbol = (String) orderExecutedEvent.get("symbol");
+            String symbol = (String) orderExecutedEvent.get("stockSymbol");
             String type = (String) orderExecutedEvent.get("type");
             int quantity = Integer.parseInt(orderExecutedEvent.get("quantity").toString());
 

@@ -25,10 +25,10 @@ app:
   user:
     initial-balance: 10000
 server:
-  port: 8080
+  port: 8081
 
 jwt:
-    secret: "springtrade"
+    secret: "VGhpc0lzQUR1bW15U2VjcmV0S2V5Rm9yRGV2ZWxvcG1lbnQxMjM0NTY="
     expiration: 86400000
     refresh-expiration: 259200000
 management:

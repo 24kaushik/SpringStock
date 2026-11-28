@@ -93,6 +93,7 @@ public class UserService {
     private String generateToken(String id, String email) {
         return Jwts.builder()
                 .setSubject(email)
+                .claim("userId", id)
                 .issuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))
                 .signWith(getSignKey(), SignatureAlgorithm.HS256)
